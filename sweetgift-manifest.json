@@ -1,5 +1,5 @@
 {
-  "version": "1.0.42",
+  "version": "1.0.43",
   "modules": [
     {
       "name": "order-photos",
@@ -136,15 +136,24 @@
       "name": "proposal",
       "enabled": true,
       "src": "sweetgift-proposal.js",
-      "version": "2",
+      "version": "3",
       "pages": [
         "/podbor-po-sostavu",
         "/podbor-po-sostavu/",
         "/podbor-naborov-po-sostavu",
         "/podbor-naborov-po-sostavu/",
         "/podbor-podarka",
-        "/podbor-podarka/"
+        "/podbor-podarka/",
+        "/business/new",
+        "/business/new/"
       ]
+    },
+    {
+      "name": "new-year-proposal",
+      "enabled": true,
+      "src": "sweetgift-new-year-proposal.js",
+      "version": "1",
+      "pages": ["/business/new", "/business/new/"]
     },
     {
       "name": "gift-quiz",
