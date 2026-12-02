@@ -1,5 +1,5 @@
 {
-  "version": "1.0.43",
+  "version": "1.0.44",
   "modules": [
     {
       "name": "order-photos",
@@ -136,7 +136,7 @@
       "name": "proposal",
       "enabled": true,
       "src": "sweetgift-proposal.js",
-      "version": "3",
+      "version": "4",
       "pages": [
         "/podbor-po-sostavu",
         "/podbor-po-sostavu/",
