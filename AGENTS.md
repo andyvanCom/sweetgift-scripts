@@ -9,6 +9,8 @@
 
 ## Key contracts
 
+- `sweetgift-my-bonuses.js` only loads the display-only bonus module from the existing SweetGift API. Session verification, exact order/main-contact matching and live CRM balance reads belong to the operational backend. Never put balances, member tokens, customer identities or service credentials in this public repository/CDN. Header/cart hints appear only for positive verified balances; no popup, checkout mutation or redemption action is part of this module.
+
 - Order attribution is captured by `sweetgift-order-attribution.js` only in the public SweetGift browser checkout and submitted alongside the native Tilda order through `track_product_order`. Private `neuromaria.order_attribution` is first-write-wins and unreadable by anon/authenticated; server RPCs are service-role-only. Preserve ClientID as a string, obtain it through getClientID with genuine cookie fallback, and never synthesize missing advertising identifiers or promote numeric UTM labels to verified Direct campaigns. The browser never sends order-created/paid business conversions. Deploy its migration before the capture module; follow `docs/order-attribution.md` and the backend cohort-cutover runbook before enabling a sender.
 
 - The public workshop collection is rebuilt by the server once nightly at 03:00 Europe/Moscow. The browser module loads it on page opening and shares requests between mounts; it must not poll on an open page or fetch private archives. Pages without the marker make no photo requests.

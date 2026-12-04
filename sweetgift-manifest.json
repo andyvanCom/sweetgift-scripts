@@ -1,5 +1,5 @@
 {
-  "version": "1.0.44",
+  "version": "1.0.45",
   "modules": [
     {
       "name": "order-photos",
@@ -160,6 +160,13 @@
       "enabled": true,
       "src": "sweetgift-gift-quiz.js",
       "version": "16",
+      "pages": ["all"]
+    },
+    {
+      "name": "my-bonuses",
+      "enabled": true,
+      "src": "sweetgift-my-bonuses.js",
+      "version": "1",
       "pages": ["all"]
     }
   ]
