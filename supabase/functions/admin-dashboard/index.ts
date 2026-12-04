@@ -60,7 +60,7 @@ async function sendLoginCode(email: string, code: string) {
     await client.send({
       from: LOGIN_FROM_EMAIL,
       to: email,
-      subject: "Код входа в SweetGift Admin",
+      subject: `${code} — код входа в SweetGift Admin`,
       mimeContent: [{
         mimeType: 'text/html; charset="utf-8"',
         transferEncoding: "base64",

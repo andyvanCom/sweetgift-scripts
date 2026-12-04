@@ -9,6 +9,8 @@
 
 ## Key contracts
 
+- Admin login emails include the same one-time code at the start of the subject and in the body. Preserve leading zeros. PDF proposal verification mail is maintained in the operational backend repository.
+
 - `sweetgift-my-bonuses.js` only loads the display-only bonus module from the existing SweetGift API. Session verification, exact order/main-contact matching and live CRM balance reads belong to the operational backend. Never put balances, member tokens, customer identities or service credentials in this public repository/CDN. Header/cart hints appear only for positive verified balances; no popup, checkout mutation or redemption action is part of this module.
 - The Tilda `/admin` shell is `deploy/admin-shell.html`. Browser requests use only the existing EDGE HTTPS gateway `app.sweetgift.ru/sg-admin`; `deploy/sweetgift-admin.caddy` limits that gateway to the dashboard APIs, OTP verification and refresh-token exchange. Keep Supabase admin-role checks, TLS verification and no-store headers. Network/5xx errors must preserve a valid session and offer retry; clear it only on a definitive authentication rejection or explicit logout. Never retry OTP verification, email sends or administrative writes automatically. Run `node --test tests/admin-dashboard.test.cjs` after changes.
 - Admin-triggered product import uses the server-only `PRODUCT_IMPORT_RUN_SECRET` in `x-sweetgift-run-secret`. The importer does not accept the shared report secret for this operation. Never substitute a service-role key, expose invocation secrets to the browser, or weaken importer authorization; a missing configured secret must fail before invoking it.
